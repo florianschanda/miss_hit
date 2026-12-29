@@ -196,6 +196,16 @@ entrypoint "Potato" {
 	always sorted.
       </div>
 
+      <h4>--config=FILE</h4>
+      <div>
+	Use the given file as the configuration of the current
+	directory, instead of looking for a <tt>miss_hit.cfg</tt> file
+	there. This allows you to keep it somewhere else, for
+	example <tt>.config/miss_hit.cfg</tt>. Any paths in the file are
+	relative to the current directory. Configuration files in
+	sub-directories work as usual.
+      </div>
+
       <h4>--ignore-config</h4>
       <div>
 	Do not attempt to parse configuration files.

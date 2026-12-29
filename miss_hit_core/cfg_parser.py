@@ -3,7 +3,7 @@
 ##                                                                          ##
 ##          MATLAB Independent, Small & Safe, High Integrity Tools          ##
 ##                                                                          ##
-##              Copyright (C) 2020-2024, Florian Schanda                    ##
+##              Copyright (C) 2020-2026, Florian Schanda                    ##
 ##                                                                          ##
 ##  This file is part of MISS_HIT.                                          ##
 ##                                                                          ##
@@ -57,13 +57,16 @@ from miss_hit_core.cfg_ast import *
 
 
 class Config_Parser:
-    def __init__(self, mh, config_file):
+    def __init__(self, mh, config_file, dirname=None):
         assert isinstance(mh, Message_Handler)
         assert isinstance(config_file, str)
+        assert dirname is None or isinstance(dirname, str)
 
         self.language = Config_Language()
         self.filename = config_file
-        self.dirname = os.path.dirname(pathutil.abspath(config_file))
+        self.dirname = (dirname or
+                        os.path.dirname(pathutil.abspath(config_file)))
+        # The directory this configuration applies to
         self.mh = mh
 
         self.mh.register_file(self.filename)
@@ -566,8 +569,8 @@ class Config_Parser:
         return rv
 
 
-def load_config(mh, filename):
-    cfg_parser = Config_Parser(mh, os.path.relpath(filename))
+def load_config(mh, filename, dirname=None):
+    cfg_parser = Config_Parser(mh, os.path.relpath(filename), dirname)
     tree = cfg_parser.parse_config_file()
     mh.unregister_file(os.path.relpath(filename))
     return tree

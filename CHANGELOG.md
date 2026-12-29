@@ -20,6 +20,9 @@ Not quite compatible with Octave yet. See #43 [octave support](https://github.co
 
 ### 0.9.45-dev
 
+* New command-line option `--config` for all tools (except MH Diff), to
+  use a config file that is not in the root of your project. For
+  example: `mh_style --config .config/miss_hit.cfg`
 
 
 ### 0.9.44

@@ -3,7 +3,7 @@
 ##                                                                          ##
 ##          MATLAB Independent, Small & Safe, High Integrity Tools          ##
 ##                                                                          ##
-##              Copyright (C) 2020-2024, Florian Schanda                    ##
+##              Copyright (C) 2020-2026, Florian Schanda                    ##
 ##              Copyright (C) 2023,      BMW AG                             ##
 ##                                                                          ##
 ##  This file is part of MISS_HIT.                                          ##
@@ -104,11 +104,21 @@ def create_basic_clp(epilog=None):
                     action="store_true",
                     default=False,
                     help="Do not use multi-threaded analysis")
-    ap.add_argument("--ignore-config",
-                    action="store_true",
-                    default=False,
-                    help=("Ignore all %s files." %
-                          " or ".join(cfg_tree.CONFIG_FILENAMES)))
+
+    config_options = ap.add_mutually_exclusive_group()
+    config_options.add_argument("--config",
+                                default=None,
+                                metavar="FILE",
+                                help=("Use this file as the configuration of"
+                                      " the current directory, instead of"
+                                      " looking for a %s file there." %
+                                      " or ".join(cfg_tree.CONFIG_FILENAMES)))
+    config_options.add_argument("--ignore-config",
+                                action="store_true",
+                                default=False,
+                                help=("Ignore all %s files." %
+                                      " or ".join(cfg_tree.CONFIG_FILENAMES)))
+
     ap.add_argument("--input-encoding",
                     default="cp1252",
                     help=("By default we use cp1252 to read m files, but this"
@@ -175,6 +185,9 @@ def parse_args(clp):
     for item in options.files:
         if not (os.path.isdir(item) or os.path.isfile(item)):
             clp["ap"].error("%s is neither a file nor directory" % item)
+
+    if options.config is not None and not os.path.isfile(options.config):
+        clp["ap"].error("config file %s does not exist" % options.config)
 
     try:
         "potato".encode(options.input_encoding)

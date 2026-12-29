@@ -3,7 +3,7 @@
 ##                                                                          ##
 ##          MATLAB Independent, Small & Safe, High Integrity Tools          ##
 ##                                                                          ##
-##              Copyright (C) 2020-2022, Florian Schanda                    ##
+##              Copyright (C) 2020-2026, Florian Schanda                    ##
 ##                                                                          ##
 ##  This file is part of MISS_HIT.                                          ##
 ##                                                                          ##
@@ -110,9 +110,17 @@ def register_parent(mh, options, dirname):
 
     # Check if we have a config file present
     config_files = []
-    if not options.ignore_config:
+    if options.config and dirname == pathutil.abspath("."):
+        config_files.append(options.config)
+    elif not options.ignore_config:
         for cfg_filename in CONFIG_FILENAMES:
-            if os.path.isfile(os.path.join(dirname, cfg_filename)):
+            cfg_path = os.path.join(dirname, cfg_filename)
+            # The file given by --config only applies to the current
+            # directory, not to the directory it is stored in.
+            if options.config and \
+               cfg_path == pathutil.abspath(options.config):
+                continue
+            if os.path.isfile(cfg_path):
                 config_files.append(cfg_filename)
 
     tree[dirname] = Tree_Node(found_root, config_files)
@@ -126,7 +134,8 @@ def register_parent(mh, options, dirname):
     elif config_files:
         try:
             cfg_file_ast = load_config(mh,
-                                       os.path.join(dirname, config_files[0]))
+                                       os.path.join(dirname, config_files[0]),
+                                       dirname)
             tree[dirname].set_ast(cfg_file_ast)
 
         except Error:

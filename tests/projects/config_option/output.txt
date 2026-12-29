@@ -1,0 +1,49 @@
+=== STYLE ===
+In src/Main.m, line 3
+| x = 1; % this line has more than 40 characters
+|                                         ^^^^^^^ style: line exceeds 40 characters [line_length]
+MISS_HIT Style Summary: 2 file(s) analysed, 1 style issue(s)
+=== LINT ===
+MISS_HIT Lint Summary: 2 file(s) analysed, everything seems fine
+=== METRICS ===
+=== Code metric by file:
+
+* Code metrics for file nested/Nested.m:
+  File lines: 3
+
+  Code metrics for function Nested:
+    Control nesting      : 0
+    Cyclomatic complexity: 1
+    Globals              : 0
+    Number of paths      : 1
+    Parameters           : 0
+    Persistents          : 0
+
+* Code metrics for file src/Main.m:
+  File lines: 3
+
+  Code metrics for function Main:
+    Control nesting      : 0
+    Cyclomatic complexity: 1
+    Globals              : 0
+    Number of paths      : 1
+    Parameters           : 0
+    Persistents          : 0
+
+=== Global summary of worst offenders by metric:
+
+* File metric 'File lines':
+  1. 3 (src/Main.m)
+  2. 3 (nested/Nested.m)
+
+* Function metric 'Cyclomatic complexity':
+  1. 1 (src/Main.m, function Main)
+  2. 1 (nested/Nested.m, function Nested)
+
+* Function metric 'Number of paths':
+  1. 1 (src/Main.m, function Main)
+  2. 1 (nested/Nested.m, function Nested)
+
+MISS_HIT Metric Summary: 2 file(s) analysed, everything seems fine
+=== TRACING ===
+MISS_HIT Trace Summary: 2 file(s) analysed, everything seems fine
